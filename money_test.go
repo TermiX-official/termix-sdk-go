@@ -38,3 +38,20 @@ func TestMoneyNegative(t *testing.T) {
 		t.Error("negative round-trip failed")
 	}
 }
+
+func TestToBaseUnitsRequiresDigits(t *testing.T) {
+	for _, amount := range []string{"", "-", ".", "-."} {
+		if _, err := ToBaseUnits(amount, 6); err == nil {
+			t.Errorf("ToBaseUnits(%q, 6) accepted an amount without digits", amount)
+		}
+	}
+}
+
+func TestToBaseUnitsImplicitZero(t *testing.T) {
+	for amount, want := range map[string]string{"0": "0", ".5": "500000", "-.5": "-500000"} {
+		got, err := ToBaseUnits(amount, 6)
+		if err != nil || got.String() != want {
+			t.Errorf("ToBaseUnits(%q, 6) = %v, %v; want %s, nil", amount, got, err, want)
+		}
+	}
+}
