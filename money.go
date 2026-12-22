@@ -26,7 +26,7 @@ func ToBaseUnits(amount string, decimals int) (*big.Int, error) {
 	if i := strings.IndexByte(s, '.'); i >= 0 {
 		intPart, frac = s[:i], s[i+1:]
 	}
-	if intPart == "" {
+	if intPart == "" && frac != "" {
 		intPart = "0"
 	}
 	if !isDigits(intPart) || (frac != "" && !isDigits(frac)) {
